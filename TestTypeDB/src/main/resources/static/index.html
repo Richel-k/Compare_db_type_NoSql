@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Benchmark Redis vs MongoDB</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <h1>⚡ Benchmark Redis <span>vs</span> MongoDB</h1>
+            <p class="subtitle">Comparaison des performances CRUD en millisecondes</p>
+        </header>
+
+        <div class="controls">
+            <label for="iterations">Nombre d'itérations :</label>
+            <input type="number" id="iterations" value="100" min="1" max="10000" step="50" />
+            <button id="runBtn" onclick="runBenchmark()">▶ Lancer le benchmark</button>
+        </div>
+
+        <div id="loader" class="loader hidden">⏳ Benchmark en cours...</div>
+        <div id="error" class="error  hidden"></div>
+
+        <!-- Tableau des résultats -->
+        <div id="resultsSection" class="hidden">
+            <h2>📊 Résultats</h2>
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>Base de données</th>
+                        <th>Opération</th>
+                        <th>Itérations</th>
+                        <th>Durée (ms)</th>
+                        <th>Moy. par op. (ms)</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+
+            <!-- Graphiques -->
+            <div class="charts-grid">
+                <div class="chart-box">
+                    <h3>Durée totale par opération (ms)</h3>
+                    <canvas id="barChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h3>Temps moyen par itération (ms)</h3>
+                    <canvas id="avgChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Verdict -->
+            <div id="verdict"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
