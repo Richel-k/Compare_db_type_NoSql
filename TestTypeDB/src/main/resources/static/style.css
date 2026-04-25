@@ -15,7 +15,7 @@ body {
 }
 
 .container {
-    max-width: 960px;
+    max-width: 1100px;
     margin: 0 auto;
 }
 
@@ -30,8 +30,16 @@ header h1 {
     color: #fff;
 }
 
-header h1 span {
-    color: #f59e0b;
+.c-redis {
+    color: #f87171;
+}
+
+.c-mongo {
+    color: #4ade80;
+}
+
+.c-couch {
+    color: #fb923c;
 }
 
 .subtitle {
@@ -82,16 +90,11 @@ header h1 span {
     opacity: 0.85;
 }
 
-#runBtn:active {
-    opacity: 0.7;
-}
-
 #runBtn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
 }
 
-/* Loader / Error */
 .loader {
     text-align: center;
     padding: 1.5rem;
@@ -181,6 +184,11 @@ tr:hover td {
     font-weight: 700;
 }
 
+.db-couch {
+    color: #fb923c;
+    font-weight: 700;
+}
+
 .op-badge {
     display: inline-block;
     padding: 2px 10px;
@@ -240,24 +248,61 @@ tr:hover td {
 
 #verdict h3 {
     color: #f59e0b;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+#verdict .verdict-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1rem;
+}
+
+.verdict-card {
+    background: #252840;
+    border-radius: 10px;
+    padding: 0.8rem;
+    text-align: center;
+}
+
+.verdict-card .op-label {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 4px;
+}
+
+.verdict-card .winner-name {
     font-size: 1rem;
-}
-
-#verdict p {
-    font-size: 0.9rem;
-    color: #cbd5e1;
-    line-height: 1.7;
-}
-
-.winner {
-    color: #4ade80;
     font-weight: 700;
 }
 
-@media (max-width: 640px) {
+.verdict-card .winner-time {
+    font-size: 0.8rem;
+    color: #94a3b8;
+    margin-top: 2px;
+}
+
+.overall-box {
+    background: #1a1a2e;
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.winner {
+    font-weight: 700;
+}
+
+@media (max-width: 700px) {
     .charts-grid {
         grid-template-columns: 1fr;
+    }
+
+    #verdict .verdict-grid {
+        grid-template-columns: 1fr 1fr;
     }
 
     table {
